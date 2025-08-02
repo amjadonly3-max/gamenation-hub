@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News – Domaix movies & News Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="news.html">News</a>
+      <a href="movies.html">Movies</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="news-hero">
+      <h1>Top Stories</h1>
+      <p>Breaking news and updates from Domaix TV & News Hub</p>
+    </section>
+
+    <!-- 🔍 Search and Filter -->
+    <section class="news-search-filter">
+      <input type="text" id="searchInput" placeholder="Search news..." class="search-bar"/>
+    </section>
+
+    <section class="news-categories" id="newsContainer">
+      <h2>Categories</h2>
+      <div class="category-grid">
+        <a href="national.html" class="category-card" data-category="national">National</a>
+        <a href="international.html" class="category-card" data-category="international">International</a>
+        <a href="business.html" class="category-card" data-category="business">Business</a>
+        <a href="sports.html" class="category-card" data-category="sports">Sports</a>
+        <a href="technology.html" class="category-card" data-category="technology">Technology</a>
+        <a href="entertainment.html" class="category-card" data-category="entertainment">Entertainment</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const categoryCards = document.querySelectorAll(".category-card");
+
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.toLowerCase();
+      categoryCards.forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(term) ? "block" : "none";
+      });
+    });
+
+    function filterCategory(category) {
+      categoryCards.forEach(card => {
+        const match = category === "all" || card.dataset.category === category;
+        card.style.display = match ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
